@@ -8,6 +8,8 @@ export const profile = {
   email: "sinarostamabadi2183@gmail.com",
   emailHref: "mailto:sinarostamabadi2183@gmail.com",
   linkedin: "https://www.linkedin.com/in/sina-rostamabadi",
+  resumeHref: "/Sina-Rostamabadi-Full-Stack-Developer.pdf",
+  resumeFileName: "Sina-Rostamabadi-Full-Stack-Developer.pdf",
   headline: "Production systems, end to end.",
   summary:
     "Full Stack Developer with 3+ years shipping web and mobile products — from REST APIs, auth and SQL models to polished admin panels and real-time dashboards.",

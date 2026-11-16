@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { profile } from "@/data/content";
 import { Reveal } from "./Reveal";
+import { ResumeIcon } from "./ResumeIcon";
 
 const links = [
   { label: "Email", value: profile.email, href: profile.emailHref },
@@ -60,6 +61,14 @@ export function Contact() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={profile.emailHref} className="btn-primary">
               Send an email
+            </a>
+            <a
+              href={profile.resumeHref}
+              download={profile.resumeFileName}
+              className="btn-ghost"
+            >
+              <ResumeIcon />
+              Download resume
             </a>
             <a href={profile.phoneHref} className="btn-ghost">
               Call / WhatsApp

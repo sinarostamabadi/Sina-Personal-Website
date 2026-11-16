@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { nav, profile } from "@/data/content";
+import { ResumeIcon } from "./ResumeIcon";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -36,6 +37,14 @@ export function Nav() {
               {item.label}
             </a>
           ))}
+          <a
+            href={profile.resumeHref}
+            download={profile.resumeFileName}
+            className="nav-link inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[0.9rem] font-bold"
+          >
+            <ResumeIcon className="h-3.5 w-3.5" />
+            Resume
+          </a>
           <a
             href="#contact"
             className="nav-cta ml-2 rounded-full px-4 py-2 text-[0.84rem] font-bold shadow-[0_8px_24px_rgba(29,78,216,0.45)]"
@@ -74,6 +83,14 @@ export function Nav() {
                 {item.label}
               </a>
             ))}
+            <a
+              href={profile.resumeHref}
+              download={profile.resumeFileName}
+              className="nav-link inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.78rem] font-bold whitespace-nowrap"
+            >
+              <ResumeIcon className="h-3.5 w-3.5" />
+              Resume
+            </a>
           </div>
         </nav>
       </div>

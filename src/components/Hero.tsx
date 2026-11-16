@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { profile } from "@/data/content";
+import { ResumeIcon } from "./ResumeIcon";
 
 const focusTags = ["React", "Next.js", "NestJS", "TypeScript", "Node.js", "REST APIs"];
 
@@ -86,6 +87,14 @@ export function Hero() {
                 <a href="#work" className="btn-primary">
                   View selected work
                   <span aria-hidden>→</span>
+                </a>
+                <a
+                  href={profile.resumeHref}
+                  download={profile.resumeFileName}
+                  className="btn-ghost"
+                >
+                  <ResumeIcon />
+                  Download resume
                 </a>
                 <a href="#contact" className="btn-ghost">
                   Get in touch

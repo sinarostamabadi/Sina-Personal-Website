@@ -90,7 +90,7 @@ export function Work() {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3.5 py-2 text-[0.8rem] font-bold text-accent-deep transition-all hover:border-accent hover:bg-accent hover:text-white"
+                          className="project-link inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.8rem] font-bold"
                         >
                           {project.urlLabel}
                           <span aria-hidden>↗</span>
