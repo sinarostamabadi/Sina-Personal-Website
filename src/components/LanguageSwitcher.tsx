@@ -66,24 +66,17 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     <div ref={rootRef} className="lang-switcher relative">
       <button
         type="button"
-        className={`lang-switch-box inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.06] font-bold text-white/90 transition-colors duration-200 hover:border-white/20 hover:bg-white/10 hover:text-sky ${
-          compact ? "h-9 px-2.5 text-[0.74rem]" : "h-9 px-3 text-[0.8rem]"
-        }`}
+        className={`lang-switch-box btn-ghost ${compact ? "is-compact" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={t.lang.label}
         onClick={() => setOpen((value) => !value)}
       >
-        <Flag
-          locale={locale}
-          className={`shrink-0 rounded-[2px] ${compact ? "h-2.5 w-[15px]" : "h-3 w-[17px]"}`}
-        />
+        <Flag locale={locale} className="lang-switch-flag" />
         <span className="tracking-wide">{localeMeta[locale].nativeName}</span>
         <svg
-          className={`ms-0.5 h-3 w-3 shrink-0 opacity-60 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
+          className={`lang-switch-chevron ${open ? "is-open" : ""}`}
           viewBox="0 0 12 12"
           fill="none"
           aria-hidden
@@ -103,7 +96,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           id={listId}
           role="listbox"
           aria-label={t.lang.label}
-          className="absolute end-0 z-50 mt-1.5 min-w-[9.75rem] overflow-hidden rounded-lg border border-white/12 bg-[#0b1220]/98 p-1 shadow-[0_16px_36px_rgba(0,0,0,0.4)] backdrop-blur-md"
+          className="lang-switch-menu"
         >
           {locales.map((code) => {
             const active = locale === code;
@@ -112,17 +105,13 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
               <li key={code} role="option" aria-selected={active}>
                 <button
                   type="button"
-                  className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-[0.8rem] font-bold transition-colors ${
-                    active
-                      ? "bg-accent text-white"
-                      : "text-white/80 hover:bg-white/10 hover:text-sky"
-                  }`}
+                  className={`lang-switch-option ${active ? "is-active" : ""}`}
                   onClick={() => {
                     setLocale(code);
                     setOpen(false);
                   }}
                 >
-                  <Flag locale={code} className="h-3 w-[17px] shrink-0 rounded-[2px]" />
+                  <Flag locale={code} className="lang-switch-flag" />
                   <span>{t.lang[code]}</span>
                 </button>
               </li>

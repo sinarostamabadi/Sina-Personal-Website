@@ -85,14 +85,87 @@ a {
   -webkit-text-fill-color: #ffffff !important;
 }
 
-.site-header .lang-switcher button {
-  color: rgba(255, 255, 255, 0.9) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+/* Language switch — same pill style as .btn-ghost */
+.site-header .lang-switch-box.btn-ghost {
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.84rem;
+  border-radius: 999px;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
 }
 
-.site-header .lang-switch-box:hover {
-  color: #93c5fd !important;
-  -webkit-text-fill-color: #93c5fd !important;
+.site-header .lang-switch-box.btn-ghost.is-compact {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+}
+
+.site-header .lang-switch-box.btn-ghost:hover {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+.lang-switch-flag {
+  width: 17px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.lang-switch-chevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.lang-switch-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.lang-switch-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 50;
+  margin-top: 0.5rem;
+  min-width: 10rem;
+  padding: 0.35rem;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(11, 18, 32, 0.98);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.lang-switch-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch-option:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-switch-option.is-active {
+  background: var(--accent);
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
 
 .site-header .nav-brand .dot {
@@ -174,6 +247,79 @@ html[data-locale="fa"] .font-mono {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* Mobile: 1 full button on top, 2 equal below — desktop: inline wrap */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.btn-row .btn-row-primary {
+  grid-column: 1 / -1;
+}
+
+.btn-row .btn-primary,
+.btn-row .btn-ghost {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 0.7rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-row .btn-ghost {
+  gap: 0.35rem;
+}
+
+.btn-row .btn-ghost svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .btn-row .btn-ghost {
+    padding-inline: 0.5rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .btn-row .btn-row-primary {
+    grid-column: auto;
+  }
+
+  .btn-row .btn-primary,
+  .btn-row .btn-ghost {
+    width: auto;
+    min-height: 0;
+    padding-inline: 1.45rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .btn-row {
+    justify-content: flex-start;
+  }
+}
+
+html[dir="rtl"] .btn-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
 }
 
 .btn-primary {

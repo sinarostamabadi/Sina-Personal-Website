@@ -7,7 +7,7 @@ import { ResumeIcon } from "./ResumeIcon";
 import { TechTag } from "./TechIcon";
 
 export function Hero() {
-  const { t, dir } = useLanguage();
+  const { t } = useLanguage();
 
   const quickLinks = [
     { label: t.hero.email, value: profile.email, href: profile.emailHref },
@@ -95,12 +95,14 @@ export function Hero() {
               </div>
 
               <div
-                className="hero-rise mt-9 flex flex-wrap justify-center gap-3 lg:justify-start"
+                className="hero-rise btn-row mt-9"
                 style={{ animationDelay: "0.38s" }}
               >
-                <a href="#work" className="btn-primary">
+                <a href="#work" className="btn-primary btn-row-primary">
                   {t.hero.viewWork}
-                  <span aria-hidden>{dir === "rtl" ? "←" : "→"}</span>
+                  <span className="btn-arrow" aria-hidden>
+                    →
+                  </span>
                 </a>
                 <a
                   href={profile.resumeHref}

@@ -62,8 +62,8 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href={profile.emailHref} className="btn-primary">
+          <div className="btn-row mt-10">
+            <a href={profile.emailHref} className="btn-primary btn-row-primary">
               {t.contact.sendEmail}
             </a>
             <a
