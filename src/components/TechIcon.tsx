@@ -148,9 +148,8 @@ export function getTechMeta(label: string): TechMeta {
   return TECH_MAP[key] ?? FALLBACK;
 }
 
-function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+function isNearBlack(hex: string): boolean {
   const raw = hex.replace("#", "");
-  if (raw.length !== 3 && raw.length !== 6) return null;
   const full =
     raw.length === 3
       ? raw
@@ -159,38 +158,24 @@ function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
           .join("")
       : raw;
   const n = Number.parseInt(full, 16);
-  if (Number.isNaN(n)) return null;
-  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-}
-
-function isNearBlack(hex: string): boolean {
-  const rgb = hexToRgb(hex);
-  if (!rgb) return false;
-  return (rgb.r + rgb.g + rgb.b) / 3 < 40;
-}
-
-function withAlpha(hex: string, alpha: number): string {
-  const rgb = hexToRgb(hex);
-  if (!rgb) return hex;
-  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+  if (Number.isNaN(n)) return false;
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (r + g + b) / 3 < 40;
 }
 
 type TechIconProps = {
   label: string;
   className?: string;
-  /** Override brand color when needed (e.g. dark surfaces). */
-  color?: string;
+  /** When true (e.g. dark hero), near-black brands lighten for contrast. */
+  onDark?: boolean;
 };
 
-export function TechIcon({ label, className = "h-3.5 w-3.5", color }: TechIconProps) {
-  const meta = getTechMeta(label);
-  return (
-    <meta.Icon
-      className={`shrink-0 ${className}`}
-      style={{ color: color ?? meta.color }}
-      aria-hidden
-    />
-  );
+export function TechIcon({ label, className = "h-3.5 w-3.5", onDark = false }: TechIconProps) {
+  const { Icon, color } = getTechMeta(label);
+  const iconColor = onDark && isNearBlack(color) ? "#E2E8F0" : color;
+  return <Icon className={`shrink-0 ${className}`} style={{ color: iconColor }} aria-hidden />;
 }
 
 type TechTagProps = {
@@ -208,26 +193,15 @@ export function TechTag({
   tone = "light",
 }: TechTagProps) {
   const { Icon, color } = getTechMeta(label);
-  const brand = isNearBlack(color) ? (tone === "dark" ? "#93C5FD" : "#334155") : color;
-  const iconColor = tone === "dark" && isNearBlack(color) ? "#E2E8F0" : brand;
-
-  const style =
-    tone === "dark"
-      ? {
-          background: withAlpha(brand, 0.16),
-          borderColor: withAlpha(brand, 0.38),
-          color: "#F8FAFC",
-        }
-      : {
-          background: withAlpha(brand, 0.08),
-          borderColor: withAlpha(brand, 0.22),
-          color: "#1E293B",
-        };
+  const iconColor = tone === "dark" && isNearBlack(color) ? "#E2E8F0" : color;
 
   return (
     <span
-      className={`tech-tag inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.72rem] font-semibold tracking-tight transition-colors duration-200 ${className}`}
-      style={style}
+      className={`tech-tag inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.72rem] font-semibold tracking-tight transition-colors duration-200 ${
+        tone === "dark"
+          ? "border-white/15 bg-white/10 text-slate-100"
+          : "border-line bg-soft text-text"
+      } ${className}`}
     >
       <Icon className={`shrink-0 ${iconClassName}`} style={{ color: iconColor }} aria-hidden />
       <span>{label}</span>
