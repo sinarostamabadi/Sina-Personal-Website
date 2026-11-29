@@ -1,7 +1,11 @@
-import { experience, rnd } from "@/data/content";
+"use client";
+
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "./Reveal";
 
 export function Experience() {
+  const { t } = useLanguage();
+
   return (
     <section id="experience" className="section-pad relative bg-paper py-24 md:py-32">
       <div className="container-wide">
@@ -10,21 +14,20 @@ export function Experience() {
             <div>
               <div className="mb-4 flex items-center gap-3">
                 <span className="sec-num">02</span>
-                <p className="eyebrow !text-accent-deep">Experience</p>
+                <p className="eyebrow !text-accent-deep">{t.experience.eyebrow}</p>
               </div>
               <h2 className="font-display text-[clamp(2rem,4.2vw,3.1rem)] font-bold tracking-tight text-ink">
-                Roles & delivery
+                {t.experience.title}
               </h2>
             </div>
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-text">
-              Freelance, product teams and enterprise systems — shipping UI and
-              full-stack features that hold up in production.
+              {t.experience.intro}
             </p>
           </div>
         </Reveal>
 
         <div className="border-t border-line">
-          {experience.map((job, i) => (
+          {t.jobs.map((job, i) => (
             <Reveal key={`${job.company}-${job.role}`} delay={i * 0.06}>
               <article className="grid gap-6 border-b border-line py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)] md:gap-12 md:py-12">
                 <div>
@@ -43,7 +46,7 @@ export function Experience() {
                   {job.points.map((point) => (
                     <li
                       key={point}
-                      className="relative pl-5 text-[0.97rem] leading-relaxed text-text before:absolute before:left-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
+                      className="relative ps-5 text-[0.97rem] leading-relaxed text-text before:absolute before:start-0 before:top-[0.7em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
                     >
                       {point}
                     </li>
@@ -57,16 +60,16 @@ export function Experience() {
             <article className="grid gap-6 border-b border-line py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)] md:gap-12 md:py-12">
               <div>
                 <p className="font-mono text-[0.68rem] font-extrabold tracking-[0.14em] text-accent uppercase">
-                  R&D
+                  {t.experience.rndLabel}
                 </p>
                 <h3 className="font-display mt-3 text-xl font-bold tracking-tight text-ink md:text-2xl">
-                  Concept work
+                  {t.experience.conceptWork}
                 </h3>
               </div>
               <div>
-                <p className="font-semibold text-ink">{rnd.title}</p>
+                <p className="font-semibold text-ink">{t.rnd.title}</p>
                 <p className="mt-3 text-[0.97rem] leading-relaxed text-text">
-                  {rnd.detail}
+                  {t.rnd.detail}
                 </p>
               </div>
             </article>

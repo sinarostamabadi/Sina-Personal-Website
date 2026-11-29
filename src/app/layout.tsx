@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Manrope, Syne, JetBrains_Mono } from "next/font/google";
+import { Manrope, Syne, JetBrains_Mono, Vazirmatn } from "next/font/google";
+import { LocaleScript } from "@/components/LocaleScript";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,6 +19,12 @@ const syne = Syne({
 const jetbrains = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const vazirmatn = Vazirmatn({
+  variable: "--font-vazirmatn",
+  subsets: ["arabic", "latin"],
   display: "swap",
 });
 
@@ -46,11 +54,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${syne.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${manrope.variable} ${syne.variable} ${jetbrains.variable} ${vazirmatn.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-soft font-sans text-ink">
+        <LocaleScript />
         <div className="grain" aria-hidden />
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
-import { education, highlights, profile } from "@/data/content";
+import { profile } from "@/data/content";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "./Reveal";
 
 export function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="section-pad relative overflow-hidden bg-paper py-24 md:py-32">
       <div
@@ -18,7 +23,7 @@ export function About() {
         <Reveal>
           <div className="mb-4 flex items-center gap-3">
             <span className="sec-num">04</span>
-            <p className="eyebrow !text-accent-deep">About</p>
+            <p className="eyebrow !text-accent-deep">{t.about.eyebrow}</p>
           </div>
         </Reveal>
 
@@ -40,19 +45,19 @@ export function About() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
             <Reveal delay={0.05}>
               <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-ink">
-                Clean architecture. Maintainable delivery.
+                {t.about.title}
               </h2>
               <p className="mt-5 text-[1.05rem] leading-relaxed text-text">
-                {profile.summary}
+                {t.profile.summary}
               </p>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-text">
-                {profile.focus}
+                {t.profile.focus}
               </p>
             </Reveal>
 
             <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-2xl border border-line bg-soft">
-                {highlights.map((item) => (
+                {t.highlights.map((item) => (
                   <div
                     key={item.label}
                     className="border-b border-line px-5 py-4 last:border-b-0"
@@ -63,10 +68,10 @@ export function About() {
                 ))}
                 <div className="border-t border-line bg-accent-soft/60 px-5 py-4">
                   <p className="font-display text-base font-bold text-ink">
-                    {education.degree}
+                    {t.education.degree}
                   </p>
                   <p className="mt-1 text-sm text-accent-deep">
-                    {education.note} · {education.language}
+                    {t.education.note} · {t.education.language}
                   </p>
                 </div>
               </div>

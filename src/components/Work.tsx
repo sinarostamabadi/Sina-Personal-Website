@@ -1,7 +1,12 @@
-import { projects } from "@/data/content";
+"use client";
+
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "./Reveal";
+import { TechTag } from "./TechIcon";
 
 export function Work() {
+  const { t } = useLanguage();
+
   return (
     <section id="work" className="section-pad relative bg-soft py-24 md:py-32">
       <div className="container-wide">
@@ -10,21 +15,20 @@ export function Work() {
             <div>
               <div className="mb-4 flex items-center gap-3">
                 <span className="sec-num">01</span>
-                <p className="eyebrow !text-accent-deep">Selected projects</p>
+                <p className="eyebrow !text-accent-deep">{t.work.eyebrow}</p>
               </div>
               <h2 className="font-display text-[clamp(2rem,4.2vw,3.1rem)] font-bold tracking-tight text-ink">
-                Live platforms shipped
+                {t.work.title}
               </h2>
             </div>
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-text">
-              Full-stack production systems — accounting, payments, POS and
-              enterprise workflow — from API contracts to UI and mobile.
+              {t.work.intro}
             </p>
           </div>
         </Reveal>
 
         <div className="flex flex-col gap-5">
-          {projects.map((project, index) => (
+          {t.projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 0.05}>
               <article className="group relative overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_10px_40px_rgba(16,21,28,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-[0_20px_55px_rgba(29,78,216,0.12)]">
                 <div
@@ -51,7 +55,7 @@ export function Work() {
                           project.url ? "bg-accent" : "bg-muted"
                         }`}
                       />
-                      {project.url ? "Live" : "Private"}
+                      {project.url ? t.work.live : t.work.private}
                     </span>
                   </div>
 
@@ -72,7 +76,7 @@ export function Work() {
                             project.url ? "bg-accent" : "bg-muted"
                           }`}
                         />
-                        {project.url ? "Live" : "Private"}
+                        {project.url ? t.work.live : t.work.private}
                       </span>
                     </div>
 
@@ -97,23 +101,20 @@ export function Work() {
                         </a>
                       ) : (
                         <p className="text-sm font-semibold text-muted">
-                          Enterprise system · private deployment
+                          {t.work.privateNote}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-col border-t border-line pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+                  <div className="flex flex-col border-t border-line pt-6 md:border-t-0 md:border-s md:pt-0 md:ps-10">
                     <p className="text-[0.98rem] leading-relaxed text-text">
                       {project.description}
                     </p>
                     <ul className="mt-6 flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded-md border border-line bg-soft px-2 py-1 text-[0.7rem] font-semibold text-text transition-colors group-hover:border-accent-line group-hover:bg-accent-soft group-hover:text-accent-deep"
-                        >
-                          {tag}
+                        <li key={tag}>
+                          <TechTag label={tag} iconClassName="h-3.5 w-3.5" />
                         </li>
                       ))}
                     </ul>
